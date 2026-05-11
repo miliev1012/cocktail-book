@@ -15,46 +15,46 @@
     }
     body { font-family: 'Inter', sans-serif; background-color: var(--dark); color: var(--text); min-height: 100vh; }
 
-    /* Header */
     header { text-align: center; padding: 60px 20px 30px; position: relative; }
     header::after { content: ''; display: block; width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto 0; }
     .header-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
     h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; background: linear-gradient(135deg, #f0ead8 30%, var(--gold-light) 70%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .subtitle { margin-top: 10px; color: var(--text-muted); font-size: 15px; font-weight: 300; letter-spacing: 0.5px; }
 
-    /* Filter bar */
-    .filters { display: flex; justify-content: center; gap: 10px; padding: 28px 20px 10px; flex-wrap: wrap; }
+    /* Filters */
+    .filters { display: flex; justify-content: center; gap: 8px; padding: 28px 20px 10px; flex-wrap: wrap; }
     .filter-btn {
-      padding: 7px 20px; border-radius: 30px; border: 1px solid var(--border);
-      background: transparent; color: var(--text-muted); font-size: 12px;
-      letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+      padding: 7px 16px; border-radius: 30px; border: 1px solid var(--border);
+      background: transparent; color: var(--text-muted); font-size: 11px;
+      letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer;
       transition: all 0.2s; font-family: 'Inter', sans-serif; font-weight: 500;
     }
     .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
     .filter-btn.active { background: rgba(201,168,76,0.12); border-color: var(--gold); color: var(--gold); }
-    .filter-btn.herbal.active { background: var(--green-dim); border-color: var(--green); color: var(--green); }
-    .count-pill { display: inline-block; background: rgba(201,168,76,0.15); border-radius: 10px; padding: 1px 7px; font-size: 10px; margin-left: 5px; }
+    .filter-btn.herbal:hover, .filter-btn.herbal.active { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+    .count-pill { display: inline-block; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 1px 6px; font-size: 10px; margin-left: 4px; }
 
     /* Loading */
     #loading { text-align: center; padding: 80px 20px; color: var(--text-muted); font-size: 14px; letter-spacing: 1px; }
     .spinner { width: 36px; height: 36px; border: 2px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    #load-status { font-size: 12px; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.5px; }
 
     /* Grid */
     #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; padding: 20px 40px 80px; max-width: 1400px; margin: 0 auto; }
 
     /* Card */
-    .card { background: var(--dark-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; position: relative; }
+    .card { background: var(--dark-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
     .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px var(--gold); border-color: var(--gold); }
     .card.herbal:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px var(--green); border-color: var(--green); }
     .card-img-wrap { width: 100%; aspect-ratio: 1; overflow: hidden; position: relative; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
     .card:hover .card-img-wrap img { transform: scale(1.07); }
     .card-img-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,13,11,0.7) 0%, transparent 50%); }
-    .card-badge { position: absolute; top: 12px; right: 12px; border: 1px solid var(--gold); color: var(--gold); background: rgba(201,168,76,0.15); font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; z-index: 1; }
+    .card-badge { position: absolute; top: 12px; right: 12px; border: 1px solid var(--gold); color: var(--gold); background: rgba(201,168,76,0.15); font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; z-index: 1; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-badge.herbal { border-color: var(--green); color: var(--green); background: var(--green-dim); }
     .card-body { padding: 18px 20px 20px; }
-    .card-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .card-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     .card-category { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
     .card-category.herbal { color: var(--green); }
     .card-hint { margin-top: 10px; font-size: 13px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
@@ -99,10 +99,14 @@
 <div class="filters" id="filters" style="display:none">
   <button class="filter-btn active" data-filter="all">All <span class="count-pill" id="cnt-all">0</span></button>
   <button class="filter-btn" data-filter="classic">Classics <span class="count-pill" id="cnt-classic">0</span></button>
-  <button class="filter-btn herbal" data-filter="herbal">🌿 Jägermeister <span class="count-pill" id="cnt-herbal">0</span></button>
+  <button class="filter-btn herbal" data-filter="herbal">🌿 Herbal Liqueurs <span class="count-pill" id="cnt-herbal">0</span></button>
 </div>
 
-<div id="loading"><div class="spinner"></div>Pouring your drinks…</div>
+<div id="loading">
+  <div class="spinner"></div>
+  Pouring your drinks…
+  <div id="load-status"></div>
+</div>
 <div id="grid" style="display:none"></div>
 
 <div id="overlay">
@@ -128,35 +132,48 @@
     "Manhattan","Cosmopolitan","Whiskey Sour","Pina Colada","Moscow Mule",
     "Long Island Iced Tea","Bloody Mary","Tom Collins","Gin and Tonic",
     "Espresso Martini","Sex on the Beach","Tequila Sunrise","Mai Tai",
-    "Aperol Spritz","Martini",
-    "Gimlet","French 75","Paloma","Dark and Stormy","Sidecar",
-    "White Russian","Black Russian","Screwdriver","Singapore Sling",
-    "Harvey Wallbanger","Bee's Knees","Amaretto Sour","Pornstar Martini",
-    "Clover Club","Last Word","Paper Plane","Jungle Bird",
-    "Penicillin","Naked and Famous","Corpse Reviver","Vieux Carre",
-    "Angel Face","Hanky Panky","Aviation","Bramble"
+    "Aperol Spritz","Martini","Gimlet","French 75","Paloma",
+    "Dark and Stormy","Sidecar","White Russian","Black Russian",
+    "Screwdriver","Singapore Sling","Harvey Wallbanger","Bee's Knees",
+    "Amaretto Sour","Pornstar Martini","Clover Club","Last Word",
+    "Paper Plane","Jungle Bird","Penicillin","Naked and Famous",
+    "Corpse Reviver","Vieux Carre","Angel Face","Aviation","Bramble",
+    "Southside","Hanky Panky","Between the Sheets","Casino","Ramos Gin Fizz"
   ];
 
-  const BASE_SEARCH = 'https://www.thecocktaildb.com/api/json/v1/1/search.php?s=';
-  const BASE_FILTER = 'https://www.thecocktaildb.com/api/json/v1/1/filter.php?i=';
-  const BASE_LOOKUP = 'https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=';
+  const HERBAL_LIQUEURS = [
+    { ing: "Jagermeister",   label: "Jägermeister" },
+    { ing: "Chartreuse",     label: "Chartreuse" },
+    { ing: "Absinthe",       label: "Absinthe" },
+    { ing: "Benedictine",    label: "Bénédictine" },
+    { ing: "Fernet Branca",  label: "Fernet-Branca" },
+    { ing: "Drambuie",       label: "Drambuie" },
+    { ing: "Galliano",       label: "Galliano" },
+    { ing: "Sambuca",        label: "Sambuca" },
+    { ing: "Campari",        label: "Campari" },
+    { ing: "Frangelico",     label: "Frangelico" },
+  ];
+
+  const BASE_S = 'https://www.thecocktaildb.com/api/json/v1/1/search.php?s=';
+  const BASE_F = 'https://www.thecocktaildb.com/api/json/v1/1/filter.php?i=';
+  const BASE_L = 'https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=';
 
   let allData = [];
   let currentFilter = 'all';
 
   async function fetchByName(name) {
-    try { const r = await fetch(BASE_SEARCH + encodeURIComponent(name)); const j = await r.json(); return j.drinks ? j.drinks[0] : null; } catch { return null; }
+    try { const r = await fetch(BASE_S + encodeURIComponent(name)); const j = await r.json(); return j.drinks ? j.drinks[0] : null; } catch { return null; }
   }
   async function fetchById(id) {
-    try { const r = await fetch(BASE_LOOKUP + id); const j = await r.json(); return j.drinks ? j.drinks[0] : null; } catch { return null; }
+    try { const r = await fetch(BASE_L + id); const j = await r.json(); return j.drinks ? j.drinks[0] : null; } catch { return null; }
   }
-  async function fetchByIngredient(ing) {
+  async function fetchByIngredient(ing, label) {
     try {
-      const r = await fetch(BASE_FILTER + encodeURIComponent(ing));
+      const r = await fetch(BASE_F + encodeURIComponent(ing));
       const j = await r.json();
       if (!j.drinks) return [];
-      const details = await Promise.all(j.drinks.slice(0, 12).map(d => fetchById(d.idDrink)));
-      return details.filter(Boolean).map(d => { d._herbal = true; return d; });
+      const details = await Promise.all(j.drinks.slice(0, 15).map(d => fetchById(d.idDrink)));
+      return details.filter(Boolean).map(d => { d._herbal = true; d._herbalLabel = label; return d; });
     } catch { return []; }
   }
 
@@ -164,22 +181,22 @@
     const items = [];
     for (let i = 1; i <= 15; i++) {
       const ing = drink['strIngredient' + i];
-      const measure = drink['strMeasure' + i];
-      if (ing && ing.trim()) items.push({ ing: ing.trim(), measure: (measure || '').trim() });
+      const msr = drink['strMeasure' + i];
+      if (ing && ing.trim()) items.push({ ing: ing.trim(), measure: (msr || '').trim() });
     }
     return items;
   }
 
   function renderCard(drink) {
-    const thumb = drink.strDrinkThumb + '/preview';
     const div = document.createElement('div');
     div.className = 'card' + (drink._herbal ? ' herbal' : '');
     div.dataset.type = drink._herbal ? 'herbal' : 'classic';
     const ings = getIngredients(drink);
     const preview = ings.slice(0, 3).map(i => i.ing).join(', ') + (ings.length > 3 ? '…' : '');
     const badgeClass = drink._herbal ? 'card-badge herbal' : 'card-badge';
-    const badgeText = drink._herbal ? '🌿 Jägermeister' : (drink.strAlcoholic || 'Classic');
+    const badgeText = drink._herbal ? '🌿 ' + drink._herbalLabel : (drink.strAlcoholic || 'Classic');
     const catClass = drink._herbal ? 'card-category herbal' : 'card-category';
+    const thumb = drink.strDrinkThumb + '/preview';
     div.innerHTML = `
       <div class="card-img-wrap">
         <img src="${thumb}" alt="${drink.strDrink}" loading="lazy" />
@@ -203,7 +220,7 @@
     document.getElementById('modalImg').src = drink.strDrinkThumb;
     document.getElementById('modalImg').alt = drink.strDrink;
     const tag = document.getElementById('modalTag');
-    tag.textContent = drink._herbal ? '🌿 Jägermeister Cocktail' : (drink.strCategory || 'Cocktail');
+    tag.textContent = drink._herbal ? '🌿 ' + drink._herbalLabel + ' Cocktail' : (drink.strCategory || 'Cocktail');
     tag.className = 'modal-tag' + (drink._herbal ? ' herbal' : '');
     document.getElementById('modalTitle').textContent = drink.strDrink;
     document.getElementById('modalGlass').innerHTML = `🥃 Serve in: <strong style="color:var(--text)">${drink.strGlass || 'Cocktail glass'}</strong>`;
@@ -223,18 +240,17 @@
   function applyFilter(filter) {
     currentFilter = filter;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
-    const cards = document.querySelectorAll('.card');
     let visible = 0;
-    cards.forEach(c => {
+    document.querySelectorAll('.card').forEach(c => {
       const show = filter === 'all' || c.dataset.type === filter;
       c.style.display = show ? '' : 'none';
       if (show) visible++;
     });
-    const empty = document.getElementById('empty-msg');
-    if (visible === 0 && !empty) {
+    const em = document.getElementById('empty-msg');
+    if (visible === 0 && !em) {
       const m = document.createElement('p'); m.id = 'empty-msg'; m.className = 'empty-msg';
       m.textContent = 'No cocktails found.'; document.getElementById('grid').appendChild(m);
-    } else if (visible > 0 && empty) { empty.remove(); }
+    } else if (visible > 0 && em) em.remove();
   }
 
   document.getElementById('filters').addEventListener('click', e => {
@@ -243,10 +259,16 @@
   });
 
   async function init() {
-    const [named, herbal] = await Promise.all([
-      Promise.all(NAMED.map(fetchByName)),
-      fetchByIngredient('Jagermeister')
-    ]);
+    const status = document.getElementById('load-status');
+
+    status.textContent = 'Fetching classic cocktails…';
+    const named = await Promise.all(NAMED.map(fetchByName));
+
+    status.textContent = 'Fetching herbal liqueur cocktails…';
+    const herbalArrays = await Promise.all(
+      HERBAL_LIQUEURS.map(h => fetchByIngredient(h.ing, h.label))
+    );
+    const herbal = herbalArrays.flat();
 
     const seen = new Set();
     allData = [...named, ...herbal].filter(d => {
